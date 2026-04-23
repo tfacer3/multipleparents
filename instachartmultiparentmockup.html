@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstaChart – Multi-Parent Org Mockup</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f4f5f7;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 3rem 1rem;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      padding: 1.5rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .modal-close {
+      font-size: 18px;
+      color: #9ca3af;
+      cursor: pointer;
+    }
+
+    .step-banner {
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      background: #1a3a6b;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #111827;
+    }
+
+    .step-sub {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 1px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .required { color: #c0392b; }
+
+    .state-field {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .state-pill {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .facilities-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .search-bar {
+      border: 1.5px solid #2563eb;
+      border-radius: 8px 8px 0 0;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-icon { font-size: 14px; color: #9ca3af; }
+    .search-text { font-size: 14px; color: #111827; }
+
+    .dropdown {
+      border: 1px solid #d1d5db;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+    }
+
+    /* Parent org row */
+    .parent-row {
+      padding: 7px 14px;
+      background: #f3f4f6;
+      border-bottom: 1px solid #e5e7eb;
+      border-top: 2px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    .parent-row:first-child {
+      border-top: none;
+    }
+
+    .parent-row:hover {
+      background: #eff6ff;
+    }
+
+    .parent-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .parent-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: #6b7280;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    /* Child facility row */
+    .facility-row {
+      padding: 11px 14px 11px 26px;
+      border-left: 2px solid #2563eb;
+      border-bottom: 1px solid #e5e7eb;
+      cursor: pointer;
+      transition: background 0.1s;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .facility-row:last-child {
+      border-bottom: none;
+    }
+
+    .facility-row:hover {
+      background: #eff6ff;
+    }
+
+    .facility-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .facility-name strong { font-weight: 700; }
+
+    .facility-address {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .epic-badge {
+      border: 1px solid #d1d5db;
+      border-radius: 20px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #6b7280;
+      white-space: nowrap;
+      margin-left: 10px;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .design-note {
+      margin-top: 1rem;
+      padding: 10px 12px;
+      background: #eff6ff;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      color: #1e40af;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <div>
+      <p class="section-label">Current UI — "st. luke" search across multiple parent orgs</p>
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">Create Client</span>
+          <span class="modal-close">✕</span>
+        </div>
+        <div class="step-banner">
+          <span class="step-badge">STEP 1</span>
+          <div>
+            <p class="step-title">Select Facility</p>
+            <p class="step-sub">Search by Facility Name or use Filters to find the right location</p>
+          </div>
+        </div>
+        <p class="field-label">State <span class="required">*</span></p>
+        <div class="state-field">
+          <span class="state-pill">Missouri ×</span>
+        </div>
+        <p class="facilities-label">Facilities</p>
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <span class="search-text">st. luke</span>
+        </div>
+        <div class="dropdown">
+          <div class="facility-row">
+            <div>
+              <p class="facility-name"><strong>St. Luke's</strong> Family Medicine -- Maryland Heights</p>
+              <p class="facility-address" style="color:#2563eb; font-size:12px;">Part of: BJC Institute of Health at Washington University</p>
+              <p class="facility-address">📍 915 Fee Fee Rd, Maryland Heights, MO, 63043</p>
+            </div>
+            <span class="epic-badge">EPIC</span>
+          </div>
+          <div class="facility-row">
+            <div>
+              <p class="facility-name"><strong>St. Luke's</strong> Maternal-Fetal Medicine Clinic</p>
+              <p class="facility-address" style="color:#2563eb; font-size:12px;">Part of: SSM Health St. Joseph Hospital – Wentzville</p>
+              <p class="facility-address">📍 226 S Woods Mill Rd Suite 62 West, Chesterfield, MO, 63017</p>
+            </div>
+            <span class="epic-badge">EPIC</span>
+          </div>
+          <div class="facility-row">
+            <div>
+              <p class="facility-name">Saint <strong>Luke's</strong> Women's Health East</p>
+              <p class="facility-address" style="color:#2563eb; font-size:12px;">Part of: Saint Luke's East Hospital</p>
+              <p class="facility-address">📍 Entrance G, 120 NE St Lukes Blvd Suite 300A, Lee's Summit, MO, 64064</p>
+            </div>
+            <span class="epic-badge">EPIC</span>
+          </div>
+          <div class="facility-row">
+            <div>
+              <p class="facility-name">Saint <strong>Luke's</strong> Behavioral Health Specialists</p>
+              <p class="facility-address" style="color:#2563eb; font-size:12px;">Part of: Saint Luke's East Hospital</p>
+              <p class="facility-address">📍 100 NE Saint Luke's Blvd, Lee's Summit, MO, 64086</p>
+            </div>
+            <span class="epic-badge">EPIC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-label">Proposed Redesign — grouped by parent organization</p>
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">Create Client</span>
+          <span class="modal-close">✕</span>
+        </div>
+        <div class="step-banner">
+          <span class="step-badge">STEP 1</span>
+          <div>
+            <p class="step-title">Select Facility</p>
+            <p class="step-sub">Search by Facility Name or use Filters to find the right location</p>
+          </div>
+        </div>
+        <p class="field-label">State <span class="required">*</span></p>
+        <div class="state-field">
+          <span class="state-pill">Missouri ×</span>
+        </div>
+        <p class="facilities-label">Facilities</p>
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <span class="search-text">st. luke</span>
+        </div>
+        <div class="dropdown">
+
+          <!-- Parent 1: BJC -->
+          <div class="parent-row" style="border-top: none;">
+            <span class="parent-name">BJC Institute of Health at Washington University</span>
+            <span class="parent-tag">Parent Organization</span>
+          </div>
+          <div class="facility-row">
+            <div>
+              <p class="facility-name"><strong>St. Luke's</strong> Family Medicine -- Maryland Heights</p>
+              <p class="facility-address">📍 915 Fee Fee Rd, Maryland Heights, MO, 63043</p>
+            </div>
+            <span class="epic-badge">EPIC</span>
+          </div>
+
+          <!-- Parent 2: SSM Health -->
+          <div class="parent-row">
+            <span class="parent-name">SSM Health St. Joseph Hospital – Wentzville</span>
+            <span class="parent-tag">Parent Organization</span>
+          </div>
+          <div class="facility-row">
+            <div>
+              <p class="facility-name"><strong>St. Luke's</strong> Maternal-Fetal Medicine Clinic</p>
+              <p class="facility-address">📍 226 S Woods Mill Rd Suite 62 West, Chesterfield, MO, 63017</p>
+            </div>
+            <span class="epic-badge">EPIC</span>
+          </div>
+
+          <!-- Parent 3: Saint Luke's East -->
+          <div class="parent-row">
+            <span class="parent-name">Saint Luke's East Hospital</span>
+            <span class="parent-tag">Parent Organization</span>
+          </div>
+          <div class="facility-row">
+            <div>
+              <p class="facility-name">Saint <strong>Luke's</strong> Women's Health East</p>
+              <p class="facility-address">📍 Entrance G, 120 NE St Lukes Blvd Suite 300A, Lee's Summit, MO, 64064</p>
+            </div>
+            <span class="epic-badge">EPIC</span>
+          </div>
+          <div class="facility-row">
+            <div>
+              <p class="facility-name">Saint <strong>Luke's</strong> Behavioral Health Specialists</p>
+              <p class="facility-address">📍 100 NE Saint Luke's Blvd, Lee's Summit, MO, 64086</p>
+            </div>
+            <span class="epic-badge">EPIC</span>
+          </div>
+
+        </div>
+        <div class="design-note">
+          Design notes: When search results span multiple parent orgs, each group gets its own parent row header as a visual divider. A thicker top border separates each new group. Parent rows are clickable (same EMR login). "Part of:" line removed from each child — the parent header carries that context. Children remain the primary visual targets.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
